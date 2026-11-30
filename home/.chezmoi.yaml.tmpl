@@ -48,6 +48,9 @@
 {{- $hmDefault := env "INSTALL_HERMES" -}}
 {{- if eq $hmDefault "" }}{{ $hmDefault = "0" }}{{ end -}}
 {{- $installHermes := promptStringOnce . "install.hermes" "Install Hermes? (1/0)" $hmDefault -}}
+{{- $osDefault := env "INSTALL_ORCA_SERVER" -}}
+{{- if eq $osDefault "" }}{{ $osDefault = "0" }}{{ end -}}
+{{- $installOrcaServer := promptStringOnce . "install.orcaServer" "Install Orca server? (1/0)" $osDefault -}}
 {{- /* No seed switch: a clawbot is BY DEFINITION behind the clawpatrol gateway, so it
        always gets FAKE placeholder credentials (the gateway swaps them for the real
        secret at the wire). The seeder scripts therefore gate on $CLAWBOT (already in
@@ -79,6 +82,7 @@ data:
     claudeCode: {{ $installClaudeCode | quote }}
     opencode: {{ $installOpencode | quote }}
     hermes: {{ $installHermes | quote }}
+    orcaServer: {{ $installOrcaServer | quote }}
   git:
     name:  {{ $gitName  | quote }}
     email: {{ $gitEmail | quote }}
@@ -126,6 +130,7 @@ scriptEnv:
   INSTALL_CLAUDE_CODE: {{ $installClaudeCode | quote }}
   INSTALL_OPENCODE: {{ $installOpencode | quote }}
   INSTALL_HERMES: {{ $installHermes | quote }}
+  INSTALL_ORCA_SERVER: {{ $installOrcaServer | quote }}
   # Path (not a secret) to the private overlay's Hermes dotenv fragment. The Hermes
   # after-script merges its KEY=VALUE lines into ~/.hermes/.env. Resolves to
   # ~/.dotfiles/private/home/hermes/env; present only when the overlay is cloned.

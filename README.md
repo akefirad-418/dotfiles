@@ -44,6 +44,7 @@ apply, by `env.sh` (shells) and the gui-gated scripts. Override a single run wit
 | `INSTALL_CLAUDE_CODE` | yes (`.install.claudeCode`) | `0` skips Claude Code | `1` |
 | `INSTALL_OPENCODE` | yes (`.install.opencode`) | `0` skips opencode | `1` |
 | `INSTALL_HERMES` | yes (`.install.hermes`) | `1` installs Hermes (Linux; macOS is a manual `.dmg`) | `0` |
+| `INSTALL_ORCA_SERVER` | yes (`.install.orcaServer`) | `1` installs the Orca server (Linux) and its systemd user service | `0` |
 | `GUI` | no (runtime) | `1`/`true`/`yes` or `0`/`false`/`no`; else macOS→true, Linux→true iff `$DISPLAY`/`$WAYLAND_DISPLAY` is set | OS-derived |
 
 There is no seed switch: a clawbot is by definition behind the gateway, so it always
@@ -85,6 +86,7 @@ itself to see the resolved values.
 | headless essentials (tier-1 CLI tools, git/shell env, apt deps, AWS CLI) | always |
 | Claude Code / opencode | always, unless `INSTALL_CLAUDE_CODE=0` / `INSTALL_OPENCODE=0` |
 | Hermes (Linux) | only when `INSTALL_HERMES=1` (off by default) |
+| Orca server (Linux, `~/.local/share/orca-server` + systemd user unit) | only when `INSTALL_ORCA_SERVER=1` (off by default) |
 | personal CLI niceties (oh-my-zsh, p10k, fzf, aliases, full tool set) | `not .clawbot` |
 | personal desktop apps & tweaks (Homebrew casks/mas, terminals, Karabiner, Spotlight) | `not .clawbot` **and** `.gui` |
 | agent GUI apps (google-chrome, visual-studio-code) | `.clawbot` **and** `.gui` |

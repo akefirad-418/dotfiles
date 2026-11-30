@@ -40,6 +40,11 @@ if [ "${INSTALL_HERMES:-0}" = "1" ]; then
 else
   absent "hermes (default off)" "have hermes"
 fi
+if [ "${INSTALL_ORCA_SERVER:-0}" = "1" ]; then
+  present "orca-ide" "orca-ide --version"
+else
+  absent "orca-ide (default off)" "have orca-ide"
+fi
 
 echo
 echo "==> switches in the shell env (CLAWBOT persisted; GUI detected at runtime)"

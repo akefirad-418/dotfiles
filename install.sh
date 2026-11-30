@@ -102,11 +102,11 @@ clone_private() {
     || echo "private: clone failed (check token / scope)." >&2
 }
 
-# Default for an optional-tool switch: off on a clawbot, on for a human; Hermes off
-# everywhere (mirrors the clawbot-aware defaults in .chezmoi.yaml.tmpl).
+# Default for an optional-tool switch: off on a clawbot, on for a human; Hermes and the
+# Orca server off everywhere (mirrors the clawbot-aware defaults in .chezmoi.yaml.tmpl).
 install_flag_default() {
   case "$1" in
-    hermes) echo 0 ;;
+    hermes|orcaServer) echo 0 ;;
     *) if [ -n "${CLAWBOT:-}" ]; then echo 0; else echo 1; fi ;;
   esac
 }
@@ -181,6 +181,7 @@ write_initial_config() {
   cc=$(resolve_install_flag INSTALL_CLAUDE_CODE "" "$(install_flag_default claudeCode)" "Install Claude Code")
   oc=$(resolve_install_flag INSTALL_OPENCODE   "" "$(install_flag_default opencode)"   "Install opencode")
   hm=$(resolve_install_flag INSTALL_HERMES     "" "$(install_flag_default hermes)"     "Install Hermes")
+  os=$(resolve_install_flag INSTALL_ORCA_SERVER "" "$(install_flag_default orcaServer)" "Install Orca server")
 
   mkdir -p "$(dirname "$chezmoi_config")"
   cat > "$chezmoi_config" <<EOF
@@ -194,6 +195,7 @@ data:
     claudeCode: "$cc"
     opencode: "$oc"
     hermes: "$hm"
+    orcaServer: "$os"
 EOF
 }
 
@@ -218,11 +220,12 @@ reconcile_install_flags() {
   fi
 
   install_changed=0
-  for _key in claudeCode opencode hermes; do
+  for _key in claudeCode opencode hermes orcaServer; do
     case "$_key" in
       claudeCode) _env=INSTALL_CLAUDE_CODE; _label="Claude Code" ;;
       opencode)   _env=INSTALL_OPENCODE;    _label="opencode"    ;;
       hermes)     _env=INSTALL_HERMES;      _label="Hermes"       ;;
+      orcaServer) _env=INSTALL_ORCA_SERVER; _label="Orca server"  ;;
     esac
     # mikefarah yq prints the scalar (e.g. `1`) or `null` for an absent key; normalize
     # both null and any quoted form to a bare value.
