@@ -18,6 +18,7 @@
 #   INSTALL_CLAUDE_CODE=0      skip Claude Code (passed through to the container)
 #   INSTALL_OPENCODE=1         install opencode (off by default on clawbot; passed through)
 #   INSTALL_HERMES=1           install Hermes (off by default; passed through)
+#   INSTALL_ORCA_SERVER=1      install the Orca server (off by default; passed through)
 #   GUI=1|0                    override GUI detection (passed through)
 
 set -euo pipefail
@@ -46,6 +47,7 @@ docker_env=(-e "CLAWBOT=$CLAWBOT_FLAG")
 [ -n "${INSTALL_CLAUDE_CODE:-}" ] && docker_env+=(-e "INSTALL_CLAUDE_CODE=$INSTALL_CLAUDE_CODE")
 [ -n "${INSTALL_OPENCODE:-}" ]    && docker_env+=(-e "INSTALL_OPENCODE=$INSTALL_OPENCODE")
 [ -n "${INSTALL_HERMES:-}" ]      && docker_env+=(-e "INSTALL_HERMES=$INSTALL_HERMES")
+[ -n "${INSTALL_ORCA_SERVER:-}" ] && docker_env+=(-e "INSTALL_ORCA_SERVER=$INSTALL_ORCA_SERVER")
 [ -n "${GUI:-}" ]                 && docker_env+=(-e "GUI=$GUI")
 
 build() {
