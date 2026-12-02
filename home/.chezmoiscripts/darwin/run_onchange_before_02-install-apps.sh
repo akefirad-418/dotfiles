@@ -31,7 +31,7 @@ function _installed() {
 
 # install_dmg NAME VERSION URL — mount a .dmg, copy the first .app out, detach.
 function install_dmg() {
-  local name="$1" version="$2" url="$3" tmp dmg mount src
+  local name="$1" version="$2" url="$3" tmp dmg mount src app staged
   if _installed "$name" "$version"; then echo "✅ $name${version:+ $version} already installed."; return 0; fi
   echo "💿 Installing $name${version:+ $version}…"
   tmp="$(mktemp -d)"; dmg="$tmp/$name.dmg"
@@ -39,7 +39,18 @@ function install_dmg() {
   mount="$(hdiutil attach "$dmg" -nobrowse -readonly | sed -nE 's#.*(/Volumes/.*)$#\1#p' | tail -1)"
   if [[ -z "$mount" ]]; then echo "❌ $name: could not mount dmg" >&2; rm -rf "$tmp"; return 1; fi
   src="$(find "$mount" -maxdepth 1 -name '*.app' -print -quit)"
-  if [[ -n "$src" ]]; then rm -rf "$apps_dir/$name.app"; cp -R "$src" "$apps_dir/"; echo "✅ $name installed."; else echo "❌ $name: no .app in dmg" >&2; fi
+  if [[ -n "$src" ]]; then
+    # Rename into place: exec'ing a half-copied bundle makes Gatekeeper cache a "damaged" verdict for it.
+    app="$apps_dir/$name.app"; staged="$apps_dir/.$name.app.staged"
+    rm -rf "$staged" "$staged.old"
+    cp -R "$src" "$staged"
+    [[ ! -d "$app" ]] || mv "$app" "$staged.old"
+    mv "$staged" "$app"
+    rm -rf "$staged.old"
+    echo "✅ $name installed."
+  else
+    echo "❌ $name: no .app in dmg" >&2
+  fi
   hdiutil detach "$mount" -quiet || hdiutil detach "$mount" -force -quiet || true
   rm -rf "$tmp"
 }
