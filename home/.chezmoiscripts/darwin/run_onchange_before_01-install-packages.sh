@@ -81,6 +81,7 @@ casks=(
   raycast
   slack
   stolendata-mpv
+  tailscale-app
   telegram
   the-unarchiver
   tigervnc
