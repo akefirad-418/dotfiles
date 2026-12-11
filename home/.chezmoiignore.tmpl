@@ -95,3 +95,11 @@ Library/**
        DELETE a pre-existing hand-written ~/.ssh/config (same trap as .aws/config). */ -}}
 .ssh/config
 {{ end -}}
+
+{{ $dockerConfig := joinPath .chezmoi.homeDir ".docker" "config.json" -}}
+{{ if and (lstat $dockerConfig) (ne (lstat $dockerConfig).type "symlink") -}}
+{{- /* A real ~/.docker/config.json is owned by docker: `docker login` writes registry
+       auths into it, and those must never land in a repo (public or overlay). Manage
+       the overlay symlink only where the file is absent or already that symlink. */ -}}
+.docker/config.json
+{{ end -}}

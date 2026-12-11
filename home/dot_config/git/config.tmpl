@@ -1,6 +1,6 @@
 [user]
-    name = {{ .git.name }}
-    email = {{ .git.email }}
+	name = {{ .git.name }}
+	email = {{ .git.email }}
 
 [core]
 {{- if .clawbot }}
@@ -12,6 +12,9 @@
 {{- end }}
     autocrlf = input
     whitespace = -trailing-space
+{{- if not .clawbot }}
+	excludesfile = {{ .chezmoi.homeDir }}/.gitignore_global
+{{- end }}
 
 [diff]
     mnemonicPrefix = true
@@ -73,4 +76,13 @@
     hunk-header-file-style = red
     hunk-header-line-number-style = "#067a00"
     hunk-header-style = file line-number syntax
+{{- if not .clawbot }}
+[commit]
+	template = {{ .chezmoi.homeDir }}/.stCommitMsg
+[credential "https://github.com"]
+	helper = "!f() { case \"$1\" in get) echo \"username=x-access-token\"; echo \"password=$GITHUB_TOKEN\";; esac; }; f"
+[credential "https://git-codecommit.eu-central-1.amazonaws.com"]
+	helper = !aws codecommit credential-helper $@
+	UseHttpPath = true
+{{- end }}
 {{- end }}

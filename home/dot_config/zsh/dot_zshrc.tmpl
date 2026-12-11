@@ -130,3 +130,7 @@ source $ZSH/oh-my-zsh.sh
 
 [[ ! -f ~/.config/zsh/.fzf.zsh ]] || source ~/.config/zsh/.fzf.zsh
 [[ ! -f ~/.config/zsh/.fzf-tab.zsh ]] || source ~/.config/zsh/.fzf-tab.zsh
+{{ if stat (joinPath .chezmoi.homeDir ".config" "vite-plus" "env") }}
+# Vite+ bin (https://viteplus.dev)
+. "{{ .chezmoi.homeDir }}/.config/vite-plus/env"
+{{ end -}}
