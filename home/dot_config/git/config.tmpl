@@ -77,12 +77,6 @@
     hunk-header-line-number-style = "#067a00"
     hunk-header-style = file line-number syntax
 {{- if not .clawbot }}
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
 [commit]
 	template = {{ .chezmoi.homeDir }}/.stCommitMsg
 [credential "https://github.com"]
