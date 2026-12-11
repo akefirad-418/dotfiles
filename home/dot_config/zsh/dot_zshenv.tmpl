@@ -5,3 +5,7 @@ export ZSH_CUSTOM=$OMZ_CUSTOM
 
 export AWS_DEFAULT_REGION=eu-central-1
 export CDK_DISABLE_CLI_TELEMETRY=true
+{{ if stat (joinPath .chezmoi.homeDir ".config" "vite-plus" "env") }}
+# Vite+ bin (https://viteplus.dev)
+. "{{ .chezmoi.homeDir }}/.config/vite-plus/env"
+{{ end -}}
