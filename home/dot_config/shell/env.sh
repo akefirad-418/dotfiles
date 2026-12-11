@@ -27,6 +27,7 @@ if [ -n "${CLAWBOT:-}" ]; then
 fi
 
 export CDK_DISABLE_CLI_TELEMETRY=true
+export AWS_CLI_TELEMETRY=false
 
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
