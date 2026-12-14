@@ -62,6 +62,8 @@ formulae=(
 casks=(
   1password
   1password-cli
+  antigravity
+  antigravity-cli
   brave-browser
   cursor
   docker-desktop
