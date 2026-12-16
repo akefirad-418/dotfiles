@@ -28,6 +28,7 @@ fi
 
 export CDK_DISABLE_CLI_TELEMETRY=true
 export AWS_CLI_TELEMETRY=false
+export DISABLE_VERSION_CHECK=1   # cdktf / CDK Terrain CLI update check
 
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
