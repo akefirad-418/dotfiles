@@ -103,3 +103,12 @@ Library/**
        the overlay symlink only where the file is absent or already that symlink. */ -}}
 .docker/config.json
 {{ end -}}
+
+{{ range $app := list "Code" "Cursor" -}}
+{{ if not (stat (joinPath $.chezmoi.homeDir "Library" "Application Support" $app "User" "settings.json")) -}}
+{{- /* Editor settings are only patched in place (User/modify_settings.json.tmpl), so
+       where the editor has never run there is nothing to patch: skip the tree rather
+       than create an empty profile directory for an editor that isn't installed. */ -}}
+Library/Application Support/{{ $app }}
+{{ end -}}
+{{ end -}}
