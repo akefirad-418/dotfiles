@@ -23,8 +23,12 @@ if [ -n "${CLAWBOT:-}" ]; then
   export EDITOR="${EDITOR:-vi}"
   export PAGER="${PAGER:-cat}"
   export GIT_PAGER="${GIT_PAGER:-cat}"
-  export AWS_PAGER="${AWS_PAGER:-}"   # empty = no pager (overrides ~/.aws/config cli_pager)
 fi
+
+# Everywhere, not just clawbots: the AWS CLI pager interrupts human use too, and
+# named profiles ignore the [default] section's cli_pager, so the env var is the
+# only switch that covers every profile. Empty = no pager; a preset value is kept.
+export AWS_PAGER="${AWS_PAGER:-}"
 
 export CDK_DISABLE_CLI_TELEMETRY=true
 export AWS_CLI_TELEMETRY=false
