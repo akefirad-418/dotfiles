@@ -40,6 +40,7 @@ formulae=(
   gnupg
   go
   golangci-lint
+  graphviz
   httpie
   jj
   jless
@@ -67,6 +68,7 @@ casks=(
   brave-browser
   cursor
   docker-desktop
+  drawio
   font-menlo-for-powerline
   font-meslo-for-powerlevel10k
   fork
