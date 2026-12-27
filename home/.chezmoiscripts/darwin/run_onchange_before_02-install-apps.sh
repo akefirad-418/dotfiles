@@ -77,3 +77,5 @@ install_dmg "Anki" "26.9.4" "https://github.com/ankitects/anki/releases/download
 
 orca_arch="$([[ "$(uname -m)" == arm64 ]] && echo arm64 || echo x64)"
 install_dmg "Orca" "1.4.285" "https://github.com/stablyai/orca/releases/download/v1.4.285/orca-macos-$orca_arch.dmg"
+
+install_dmg "Freefall" "0.3.2" "https://github.com/walidboulanouar/freefall/releases/download/v0.3.2/Freefall-macOS.dmg"
