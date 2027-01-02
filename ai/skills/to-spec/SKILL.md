@@ -6,23 +6,11 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-## The repository's rules come first
+## Read the project's agent protocol first
 
-This skill is installed globally and knows nothing about the repository it runs in. Before anything else, find out how this repository works:
+Read the `AGENTS.md` or `CLAUDE.md` of the project the spec is for (the root one and the one nearest to the code), and the documents they point to for specs, issues, labels, domain docs, BDD and git. They override this file.
 
-1. **Its own copy of this skill.** If the repository has one (`.agents/skills/to-spec/SKILL.md` or `.claude/skills/to-spec/SKILL.md`, and not a link back to this file), read it and use its process and templates instead of the ones below. Still do step 2: where that copy and the repository's agent protocol disagree, the protocol wins.
-2. **Its agent protocol.** Read the root `AGENTS.md` or `CLAUDE.md` and the one nearest to the code being changed, then every document they point to for issues, specs or PRDs, labels, domain docs and BDD. These usually sit under an `## Agent skills` heading, with details in `docs/agents/` or `.agents/docs/`.
-
-Where those rules differ from this file, they win; the rules nearest to the code win over the root ones. This covers where the spec lives, its file name and numbering, its structure, labels, and the branch and commit rules.
-
-From them, settle:
-
-- **Where a spec goes**: an issue, a file in the repository, or a file plus an issue that links to it.
-- **Which tracker and repository** it is published to, and with which labels.
-- **Where the domain glossary and ADRs are** (`GLOSSARY.md`, `CONTEXT.md`, a map file, `docs/adr/`, or nothing).
-- **Whether the code being changed has a BDD layer**: executable Given-When-Then scenarios that the repository says it uses. If no rule mentions one, there is none; don't introduce it.
-
-If the rules don't say where a spec goes, don't guess. Propose one place based on what the repository already does (existing specs, issues on its remote if you can reach it) and ask the user to confirm it when you check the seams (Process, step 2).
+If they don't say where specs go, propose a place and ask the user. If they don't mention BDD, the project has no BDD layer; don't introduce one.
 
 ## Process
 
@@ -32,11 +20,9 @@ If the rules don't say where a spec goes, don't guess. Propose one place based o
 
    With a BDD layer, these seams are also where the feature's behaviour will be specified as **acceptance scenarios**, so each one must be a boundary at which a reader of the scenario can observe the outcome: a request and its response, a command and its output, a message posted, a row that now exists. A seam nobody outside the module can observe cannot carry a scenario.
 
-   Check with the user that these seams match their expectations, and confirm where the spec goes if the rules didn't say.
+   Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, or the repository's own template if it has one, then publish it where the repository's rules say. Apply only labels those rules call for: `ready-for-agent` if it is part of their vocabulary, otherwise no triage label. Never create a label unless the rules tell you to.
-
-   When the spec is a file, never overwrite an existing spec: if the path is taken, ask whether to extend that spec or add a new file. Commit and push only as the repository's rules and the user's own global instructions both allow; if either requires the user's request, leave the file uncommitted and say so.
+3. Write the spec using the template below, then publish it where the protocol says, with only the labels it calls for. Never overwrite an existing spec without asking, and commit only if the protocol and the user's own instructions allow it.
 
 <spec-template>
 
@@ -62,7 +48,7 @@ This list of user stories should be extremely extensive and cover all aspects of
 
 ## Rules and Examples
 
-The discovery output behind the user stories, in the shape of example mapping (see the `bdd-principles` skill): for each user story whose behaviour is not self-evident, the **business rules** it implies, and under each rule one or two **concrete examples** in Given-When-Then prose, plus any **open questions** that surfaced. This section is useful with or without a BDD layer.
+The discovery output behind the user stories, in the shape of example mapping (see the `bdd-principles` skill): for each user story whose behaviour is not self-evident, the **business rules** it implies, and under each rule one or two **concrete examples** in Given-When-Then prose, plus any **open questions** that surfaced.
 
 <rules-and-examples-example>
 Story 3: see balance on my accounts
@@ -98,7 +84,7 @@ A list of testing decisions that were made. Include:
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
-- The seams agreed in step 2, and whether behaviour there is specified as executable acceptance scenarios (the repository has a BDD layer for this code) or as checklists in the tickets (it does not)
+- The seams agreed in step 2, and whether their behaviour is specified as executable scenarios (BDD layer) or as checklists in the tickets
 
 ## Out of Scope
 

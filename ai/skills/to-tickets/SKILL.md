@@ -8,24 +8,11 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it and the **acceptance criteria** that define it as done.
 
-## The repository's rules come first
+## Read the project's agent protocol first
 
-This skill is installed globally and knows nothing about the repository it runs in. Before anything else, find out how this repository works:
+Read the `AGENTS.md` or `CLAUDE.md` of the project the tickets are for (the root one and the one nearest to the code), and the documents they point to for issues, specs, labels, domain docs, BDD and git. They override this file.
 
-1. **Its own copy of this skill.** If the repository has one (`.agents/skills/to-tickets/SKILL.md` or `.claude/skills/to-tickets/SKILL.md`, and not a link back to this file), read it and use its process and templates instead of the ones below. Still do step 2: where that copy and the repository's agent protocol disagree, the protocol wins.
-2. **Its agent protocol.** Read the root `AGENTS.md` or `CLAUDE.md` and the one nearest to the code being changed, then every document they point to for issues, specs or PRDs, labels, domain docs, BDD and git workflow. These usually sit under an `## Agent skills` heading, with details in `docs/agents/` or `.agents/docs/`.
-
-Where those rules differ from this file, they win; the rules nearest to the code win over the root ones. This covers where tickets live, their names and structure, labels, how parents and blockers are linked, and the branch and commit rules.
-
-From them, settle:
-
-- **Which tracker** tickets go to: issues in a given repository, another service, or local files and their path.
-- **Which labels** a ticket carries, if any.
-- **How parent and blocking relationships** are recorded.
-- **Where the domain glossary and ADRs are** (`GLOSSARY.md`, `CONTEXT.md`, a map file, `docs/adr/`, or nothing).
-- **Whether the code being changed has a BDD layer**: executable Given-When-Then scenarios that the repository says it uses, and if so its runner, paths, tags and conventions. If no rule mentions one, there is none; don't introduce it. In a repository with several services, one may have it and another not.
-
-If the rules don't name a tracker, don't guess. Propose one based on what the repository already does (existing ticket files, issues on its remote if you can reach it) and ask the user to confirm it when you present the breakdown (Process, step 4).
+If they don't name a tracker, propose one and ask the user. If they don't mention BDD, the project has no BDD layer; don't introduce one.
 
 ## Process
 
@@ -73,18 +60,17 @@ Ask the user:
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 - With a BDD layer: does the slice-to-capability mapping look right?
-- If the rules didn't name a tracker: is the proposed one right?
 
 Iterate until the user approves the breakdown.
 
 ### 5. Publish the tickets
 
-Publish the approved tickets where the repository's rules say, in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. The tickets are the same either way; only the shape of the blocking edges changes:
+Publish the approved tickets where the protocol says, in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. The tickets are the same either way; only the shape of the blocking edges changes:
 
-- **Local files**: one file per ticket, never a single combined file, at the path the rules give. If local files are chosen but no path is given, use `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. Number from `01`, or continue the numbering if tickets already exist there; never overwrite one. Each file's "Blocked by" lists the numbers/titles it depends on. Use the local ticket template below.
-- **A real issue tracker (GitHub, Linear, ...)**: one issue per ticket. Record parent and blocking relationships the way the rules describe; if they don't, use the platform's native relationships where it has them, and the template's "Parent" and "Blocked by" sections otherwise. If the source was an existing issue, make each ticket its sub-issue. If it was a spec file, use the parent issue that file names; if it names none and the rules require one, create it first.
+- **Local files**: one file per ticket, never a single combined file, at the path the protocol gives, or `.scratch/<feature-slug>/issues/<NN>-<slug>.md` if it gives none. Number from `01`, or continue the existing numbering. Each file's "Blocked by" lists the numbers/titles it depends on. Use the local ticket template below.
+- **A real issue tracker (GitHub, Linear, ...)**: one issue per ticket. Use the platform's native parent and blocking relationships where it has them, and the template's "Parent" and "Blocked by" sections otherwise. The parent is the source issue or, for a spec file, the issue it names; create one only if the protocol requires it.
 
-If the repository has its own ticket template, use it instead of the ones below. Apply only labels the rules call for: `ready-for-agent` if it is part of their vocabulary, otherwise no triage label. Never create a label unless the rules tell you to.
+Apply only the labels the protocol calls for.
 
 Do NOT close or modify any parent issue, beyond linking the tickets to it.
 
@@ -94,15 +80,15 @@ Without a BDD layer, each ticket carries its acceptance criteria as a checklist,
 
 Scenarios come after publishing because each one is tagged with its ticket's identifier, which has to exist first.
 
-Each ticket's acceptance criteria are **scenarios**: Given-When-Then, at the seams the spec agreed, describing what an observer at that seam sees and nothing about how the code gets there. They are the contract the implementer works to and the artifact the developer reviews before implementation starts, so write them now, complete, for every ticket, as executable feature files under the repository's BDD conventions.
+Each ticket's acceptance criteria are **scenarios**: Given-When-Then, at the seams the spec agreed, describing what an observer at that seam sees and nothing about how the code gets there. They are the contract the implementer works to and the artifact the developer reviews before implementation starts, so write them now, complete, for every ticket, as executable feature files under the project's BDD conventions.
 
 Derive them from the spec's rules and examples and from the user stories each ticket covers: every rule the ticket touches gets its examples as scenarios, plus the edge cases the spec left implicit (empty, boundary, failure, concurrent). For the craft, use the `bdd-scenarios` skill (declarative steps, one behaviour per scenario, `Rule:` grouping, edge cases) and the `bdd-patterns` skill (Given-When-Then structure, feature organisation, scenario outlines for data-driven cases). Name things in the domain glossary's vocabulary.
 
-Read the existing feature files and step definitions first and converge on their step vocabulary; every new phrasing is a new step definition. Then assign **one sub-agent per capability** (or, without sub-agents, write them yourself one capability at a time), so no two writers touch the same feature file, handing each the existing step catalogue, the tickets that extend its capability, and the repository's BDD conventions.
+Read the existing feature files and step definitions first and converge on their step vocabulary; every new phrasing is a new step definition. Then assign **one sub-agent per capability**, so no two writers touch the same feature file, handing each the existing step catalogue, the tickets that extend its capability, and the project's BDD conventions.
 
-Tag each scenario with its ticket and mark it as not yet implemented, using the repository's tags (commonly `@gh-<number>` and `@wip`), so the suite stays green until the implementer turns it on. Point each ticket's **Acceptance criteria** section at its feature file(s) and tag.
+Tag each scenario with its ticket and mark it as not yet implemented, using the project's tags (commonly `@gh-<number>` and `@wip`), so the suite stays green until the implementer turns it on. Point each ticket's **Acceptance criteria** section at its feature file(s) and tag.
 
-Put the feature files on the spec's branch when there is one, so they are reviewed together; otherwise ask which branch to use, never the default branch. Commit and push only as the repository's rules and the user's own global instructions both allow; if either requires the user's request, leave the files uncommitted and say so.
+Put the feature files on the spec's branch when there is one, never on the default branch. Commit only if the protocol and the user's own instructions allow it.
 
 Then **stop**. Do not start implementing: the published scenarios are the review surface, and implementation turns them green one at a time later.
 
@@ -116,7 +102,7 @@ Then **stop**. Do not start implementing: the published scenarios are the review
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
-**Status:** the repository's own status for a ticket ready to be picked up, or `ready-for-agent` if it names none.
+**Status:** ready-for-agent, or the project's own equivalent.
 
 **Acceptance criteria:** with a BDD layer, the scenarios tagged with this ticket's identifier in the named feature file(s); the ticket is done when every one of them passes. Otherwise a checklist:
 
