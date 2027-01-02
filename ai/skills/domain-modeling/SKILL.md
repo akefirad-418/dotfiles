@@ -21,11 +21,11 @@ Most repos have a single [bounded context](https://martinfowler.com/bliki/Bounde
 └── src/
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If the root `GLOSSARY.md` has a `## Contexts` section, the repo has multiple contexts. That section lists each context's own `GLOSSARY.md`; read the root one and those relevant to the topic:
 
 ```
 /
-├── GLOSSARY-MAP.md
+├── GLOSSARY.md                       ← shared terms, and the list of contexts
 ├── docs/
 │   └── adr/                          ← system-wide decisions
 ├── src/

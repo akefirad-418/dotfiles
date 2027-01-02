@@ -34,10 +34,12 @@ _Avoid_: Client, buyer, account
 
 **Single context (most repos):** One `GLOSSARY.md` at the repo root.
 
-**Multiple contexts:** A `GLOSSARY-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
+**Multiple contexts:** Each context has its own `GLOSSARY.md`. The root `GLOSSARY.md` also lists the contexts, where their glossaries live, and how they relate to each other. Its `## Language` section holds only the terms all contexts share; omit it when there are none:
 
 ```md
-# Glossary Map
+# {System Name}
+
+{One or two sentence description of the system as a whole.}
 
 ## Contexts
 
@@ -50,12 +52,18 @@ _Avoid_: Client, buyer, account
 - **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
 - **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
 - **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+
+## Language
+
+**Money**:
+An amount together with its currency.
+_Avoid_: Price, amount
 ```
 
 The skill infers which structure applies:
 
-- If `GLOSSARY-MAP.md` exists, read it to find contexts
-- If only a root `GLOSSARY.md` exists, single context
-- If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
+- If the root `GLOSSARY.md` has a `## Contexts` section, multiple contexts: read it and the glossaries it lists that are relevant to the topic
+- If it has no such section, single context
+- If there is no root `GLOSSARY.md`, create a root `GLOSSARY.md` lazily when the first term is resolved
 
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+When multiple contexts exist, infer which one the current topic relates to. If unclear, ask. Put a new term in that context's glossary, and in the root one only when every context uses it with the same meaning. When a second context appears in a single-context repo, add the `## Contexts` section to the root `GLOSSARY.md` and move the terms that belong to one context into its own glossary.
