@@ -12,7 +12,7 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 Read the `AGENTS.md` or `CLAUDE.md` of the project the tickets are for (the root one and the one nearest to the code), and the documents they point to for issues, specs, labels, domain docs, BDD and git. They override this file.
 
-If they don't name a tracker, propose one and ask the user. If they don't mention BDD, the project has no BDD layer; don't introduce one.
+If they don't name a tracker, propose one and ask the user.
 
 ## Process
 
