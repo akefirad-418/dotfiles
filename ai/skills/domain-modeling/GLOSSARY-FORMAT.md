@@ -1,4 +1,4 @@
-# GLOSSARY.md Format
+# Glossary Format
 
 ## Structure
 
@@ -32,9 +32,9 @@ _Avoid_: Client, buyer, account
 
 ## Single vs multi-context repos
 
-**Single context (most repos):** One `GLOSSARY.md` at the repo root.
+**Single context (most repos):** One `docs/glossary.md` at the repo root.
 
-**Multiple contexts:** Each context has its own `GLOSSARY.md`. The root `GLOSSARY.md` also lists the contexts, where their glossaries live, and how they relate to each other. Its `## Language` section holds only the terms all contexts share; omit it when there are none:
+**Multiple contexts:** Each context has its own `docs/glossary.md`. The root `docs/glossary.md` also lists the contexts, where their glossaries live, and how they relate to each other. Its `## Language` section holds only the terms all contexts share; omit it when there are none:
 
 ```md
 # {System Name}
@@ -43,9 +43,9 @@ _Avoid_: Client, buyer, account
 
 ## Contexts
 
-- [Ordering](./src/ordering/GLOSSARY.md): receives and tracks customer orders
-- [Billing](./src/billing/GLOSSARY.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
+- [Ordering](../src/ordering/docs/glossary.md): receives and tracks customer orders
+- [Billing](../src/billing/docs/glossary.md): generates invoices and processes payments
+- [Fulfillment](../src/fulfillment/docs/glossary.md): manages warehouse picking and shipping
 
 ## Relationships
 
@@ -62,8 +62,8 @@ _Avoid_: Price, amount
 
 The skill infers which structure applies:
 
-- If the root `GLOSSARY.md` has a `## Contexts` section, multiple contexts: read it and the glossaries it lists that are relevant to the topic
+- If the root `docs/glossary.md` has a `## Contexts` section, multiple contexts: read it and the glossaries it lists that are relevant to the topic
 - If it has no such section, single context
-- If there is no root `GLOSSARY.md`, create a root `GLOSSARY.md` lazily when the first term is resolved
+- If there is no root `docs/glossary.md`, create it lazily when the first term is resolved
 
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask. Put a new term in that context's glossary, and in the root one only when every context uses it with the same meaning. When a second context appears in a single-context repo, add the `## Contexts` section to the root `GLOSSARY.md` and move the terms that belong to one context into its own glossary.
+When multiple contexts exist, infer which one the current topic relates to. If unclear, ask. Put a new term in that context's glossary, and in the root one only when every context uses it with the same meaning. When a second context appears in a single-context repo, add the `## Contexts` section to the root `docs/glossary.md` and move the terms that belong to one context into its own glossary.
