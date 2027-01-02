@@ -8,7 +8,7 @@ This skill takes the current conversation context and codebase understanding and
 
 ## Read the project's agent protocol first
 
-Read the `AGENTS.md` or `CLAUDE.md` of the project the spec is for (the root one and the one nearest to the code), and the documents they point to for specs, issues, labels, domain docs, BDD and git. They override this file.
+Read the `AGENTS.md` or `CLAUDE.md` of the project the spec is for (the root one and the one nearest to the code), and the documents they point to for specs, issues, labels, domain docs, etc. They override this file.
 
 If they don't say where specs go, propose a place and ask the user.
 
