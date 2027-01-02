@@ -10,7 +10,7 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 ## Read the project's agent protocol first
 
-Read the `AGENTS.md` or `CLAUDE.md` of the project the tickets are for (the root one and the one nearest to the code), and the documents they point to for issues, specs, labels, domain docs, etc. They override this file.
+Read every `AGENTS.md` or `CLAUDE.md` in the project the tickets are for, from the root down to the code being changed, and the documents they point to for issues, specs, labels, domain docs, etc. They override this file; where they disagree, the one nearest to the code wins.
 
 If they don't name a tracker, propose one and ask the user.
 
